@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 4 - My Semester</title>
+  <style>
+    body { font-family: "Segoe UI", Arial, sans-serif; background: #f4f7f4; margin: 0; line-height: 1.6; color: #222; }
+    main { max-width: 900px; margin: 20px auto; padding: 0 16px; }
+
+    /* 1. first-letter (drop cap), first-line, selection */
+    p.intro::first-letter { font-size: 3.2em; font-weight: bold; color: #2e7d32; float: left; line-height: 0.9; padding-right: 8px; }
+    p.intro::first-line { font-variant: small-caps; font-weight: bold; color: #1b5e20; }
+    ::selection { background: #fbc02d; color: #000; }
+
+    /* 2. ::before and ::after with content */
+    h1::before { content: "\2605 "; color: #fbc02d; }
+    h2::before { content: "\2192 "; color: #2e7d32; }
+    label.required::after { content: " *"; color: red; }
+    form { background: #fff; padding: 16px; border-radius: 6px; border: 1px solid #c8d6c8; }
+    input { padding: 6px; margin: 4px 0 10px; }
+
+    /* 3. Lists */
+    ol.roman { list-style-type: upper-roman; }
+    ul.arrows { list-style-image: url("arrow.png"); }
+    ul.arrows li { padding: 3px 0; }
+
+    /* 4. Horizontal navigation bar */
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; background: #2e7d32; }
+    nav li a { display: block; color: #fff; padding: 14px 22px; text-decoration: none; }
+    nav li a:hover { background: #1b5e20; }
+    nav li a.active { background: #fbc02d; color: #222; font-weight: bold; }
+    /* :not() used once */
+    nav li:not(:last-child) { border-right: 1px solid #1b5e20; }
+
+    /* 5. Table */
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    caption { font-weight: bold; font-size: 1.15em; padding: 8px; color: #2e7d32; caption-side: top; }
+    th, td { padding: 10px 14px; border: 1px solid #c8d6c8; text-align: left; }
+    th { background: #2e7d32; color: #fff; }
+    td.num, th.num { text-align: right; }
+    tbody tr:nth-child(even) { background: #e8f5e9; }
+    tbody tr:hover { background: #fff59d; }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="task4.html" class="active">My Semester</a></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="tables.html">Tables</a></li>
+      <li><a href="register.html">Register</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>My Semester</h1>
+
+    <p class="intro">This semester has been a busy and exciting one. I am studying web technologies, programming and mathematics, and learning how HTML and CSS work together to build real websites. Try selecting this text with your mouse to see the custom selection color. Every lab adds a new skill to my toolbox.</p>
+    <p>Name: Muhammad Umer Khan Panni &mdash; Roll No. 2602979</p>
+
+    <h2>My Goals</h2>
+    <ol class="roman">
+      <li>Finish all lab tasks on time</li>
+      <li>Score well in the midterm</li>
+      <li>Publish my website on GitHub Pages</li>
+      <li>Learn JavaScript next</li>
+    </ol>
+
+    <h2>Things I Use</h2>
+    <ul class="arrows">
+      <li>VS Code</li>
+      <li>Git and GitHub</li>
+      <li>Google Chrome DevTools</li>
+    </ul>
+
+    <h2>Quick Form</h2>
+    <form action="#">
+      <label class="required" for="n">Name</label><br>
+      <input type="text" id="n"><br>
+      <label class="required" for="r">Roll Number</label><br>
+      <input type="text" id="r">
+    </form>
+
+    <h2>Timetable</h2>
+    <table>
+      <caption>My Weekly Timetable</caption>
+      <thead>
+        <tr><th>Course</th><th>Day</th><th class="num">Time</th><th class="num">Credit Hours</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Web Technologies</td><td>Monday</td><td class="num">09:00</td><td class="num">3</td></tr>
+        <tr><td>Programming Fundamentals</td><td>Tuesday</td><td class="num">11:00</td><td class="num">4</td></tr>
+        <tr><td>Calculus</td><td>Wednesday</td><td class="num">10:00</td><td class="num">3</td></tr>
+        <tr><td>Physics</td><td>Thursday</td><td class="num">12:00</td><td class="num">3</td></tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>
